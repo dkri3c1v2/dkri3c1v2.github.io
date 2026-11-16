@@ -1,0 +1,277 @@
+body {
+  margin: 0;
+  background: gainsboro;
+  color: black;
+  font-family: "PMingLiU", "Noto Serif TC", serif;
+  font-size: 18px;
+}
+
+a {
+  color: black;
+}
+
+a:hover {
+  color: seagreen;
+}
+
+.banner {
+  position: relative;
+  height: min(75vw, 540px);
+  overflow: hidden;
+  background: linear-gradient(darkcyan, darkslategray 60%, forestgreen);
+}
+
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.banner::before {
+  background: gold;
+  opacity: 0.12;
+}
+
+.banner::after {
+  background: url("images/banner-bankrupt.png") center / contain no-repeat;
+}
+
+.header-inner {
+  position: relative;
+  max-width: 1100px;
+  min-height: 160px;
+  margin: auto;
+  padding: 12px 20px 0 clamp(130px, 16vw, 205px);
+}
+
+.avatar {
+  position: absolute;
+  top: clamp(-85px, -7vw, -55px);
+  left: clamp(15px, 1.5vw, 20px);
+  width: clamp(110px, 13.3vw, 170px);
+  height: clamp(110px, 13.3vw, 170px);
+  border: 4px solid white;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 8px darkgray;
+}
+
+.logo {
+  display: block;
+  font-size: clamp(23px, 5vw, 60px);
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.tagline {
+  margin: 2px 0 12px;
+  font-size: clamp(17px, 2vw, 24px);
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 12px 18px;
+  color: black;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: wheat;
+}
+
+nav a.active {
+  font-weight: bold;
+  background: darkseagreen;
+}
+
+main {
+  padding-bottom: 20px;
+}
+
+.hero,
+.page-heading,
+.section,
+.note-box {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: clamp(22px, 3vw, 35px);
+  background: darkseagreen;
+  box-sizing: border-box;
+}
+
+.hero {
+  min-height: 230px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 3vw, 38px);
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  font-size: 23px;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.eyebrow {
+  font-size: 16px;
+}
+
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+}
+
+.page-heading > div {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.page-heading img {
+  width: 260px;
+  max-width: 100%;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 20px;
+}
+.card {
+  padding: 20px;
+  background: wheat;
+}
+.card p {
+  margin-bottom: 0;
+}
+
+.tools-section ul {
+  padding-left: 25px;
+}
+
+.tools-section li {
+  margin: 12px 0;
+}
+
+.tip-list li {
+  margin-bottom: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: linen;
+}
+
+caption {
+  padding-bottom: 10px;
+  text-align: left;
+  font-weight: bold;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid black;
+  text-align: left;
+}
+
+.form-card {
+  max-width: 600px;
+  padding: 20px;
+  background: wheat;
+}
+.form-card > label {
+  display: block;
+  font-weight: bold;
+}
+
+input[type="number"],
+input[type="text"] {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0 16px;
+  box-sizing: border-box;
+  font: inherit;
+}
+.button {
+  padding: 9px 16px;
+  background: black;
+  color: white;
+  border: 1px solid black;
+  font: inherit;
+  cursor: pointer;
+}
+.button:hover {
+  background: linen;
+  color: black;
+}
+
+#expense-list button {
+  padding: 4px 10px;
+  background: linen;
+  border: 1px solid black;
+  font: inherit;
+  cursor: pointer;
+}
+#expense-list button:hover {
+  background: wheat;
+}
+
+.result {
+  padding: 10px;
+  background: linen;
+  font-weight: bold;
+}
+
+fieldset {
+  border: 0;
+  border-bottom: 1px solid dimgray;
+  margin-bottom: 16px;
+}
+
+legend {
+  font-weight: bold;
+}
+
+.choice {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  border-top: 1px solid darkgray;
+}

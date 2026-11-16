@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乞丐大學生的生存指南｜記帳</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="banner" role="img" aria-label="我破產了"></div>
+    <div class="header-inner">
+      <img class="avatar" src="images/image.png" alt="梗圖">
+      <a class="logo" href="index.html">乞丐大學生的生存指南</a>
+      <p class="tagline">給北漂每個月只有 8000 當生活費的你</p>
+      <nav aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="time.html">乞丐超人時光</a>
+        <a class="active" aria-current="page" href="expenses.html">記帳</a>
+        <a href="quiz.html">小測驗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-heading text-heading">
+      <div>
+        <p class="eyebrow">簡單記帳功能</p>
+        <h1>把當下的花費記下來</h1>
+        <p>可以算一下這一餐吃了多少$$</p>
+      </div>
+    </section>
+
+    <section class="section expense-section">
+      <h2>我的支出</h2>
+      <form id="expense-form" class="form-card">
+        <label for="expense-item">項目</label>
+        <input id="expense-item" type="text" placeholder="例如：午餐" maxlength="60" required>
+
+        <label for="expense-amount">金額（元）</label>
+        <input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="例如：120" required>
+
+        <button class="button" type="submit">新增支出</button>
+      </form>
+      <p id="empty-message">目前還沒有記錄。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>支出記錄</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">金額（元）</th><th scope="col">操作</th></tr></thead>
+          <tbody id="expense-list"></tbody>
+        </table>
+      </div>
+      <p class="result" aria-live="polite">總支出：<span id="expense-total">0.00</span> 元</p>
+      <p id="storage-status" class="eyebrow" role="status">記帳資料會保存在目前的瀏覽器中；清除網站資料後會消失。</p>
+    </section>
+
+    <section class="note-box">
+      <h2>記帳的小習慣</h2>
+      <p>算看看這餐吃了多少，避免整個月的花費超出預算 </p>
+    </section>
+  </main>
+
+  <footer>乞丐大學生的生存指南</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乞丐大學生的生存指南｜小測驗</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="banner" role="img" aria-label="我破產了"></div>
+    <div class="header-inner">
+      <img class="avatar" src="images/image.png" alt="梗圖">
+      <a class="logo" href="index.html">乞丐大學生的生存指南</a>
+      <p class="tagline">給北漂每個月只有 8000 當生活費的你</p>
+      <nav aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+        <a href="time.html">乞丐超人時光</a>
+        <a href="expenses.html">記帳</a>
+        <a class="active" aria-current="page" href="quiz.html">小測驗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-heading text-heading">
+      <div>
+        <p class="eyebrow">乞丐王的小測驗</p>
+        <h1>看看你有多乞。</h1>
+        <p>回答三道關於惜食優惠的情境題。</p>
+      </div>
+    </section>
+
+    <section class="section quiz-section">
+      <form id="quiz-form" class="form-card">
+        <fieldset>
+          <legend>1. 想買惜食商品，出門前可以先做什麼？</legend>
+          <label class="choice"><input type="radio" name="q1" value="a"> 不用查，直接跑遍所有門市</label>
+          <label class="choice"><input type="radio" name="q1" value="b"> 先看官方地圖和優惠時間</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. 一盒鮮食今天 17:00 到期，現在是 10:30，卻沒有折價貼紙。怎麼確認有沒有折價？</legend>
+          <label class="choice"><input type="radio" name="q2" value="a"> 對照優惠時段，再請店員刷條碼確認結帳價</label>
+          <label class="choice"><input type="radio" name="q2" value="b"> 只看期限，符合時段就認定一定有折扣</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. 依「乞丐超人時光」頁的優惠表，7-11 i珍食和全家友善食光，哪一家的最低折數更低？</legend>
+          <label class="choice"><input type="radio" name="q3" value="a"> 7-11 i珍食</label>
+          <label class="choice"><input type="radio" name="q3" value="b"> 全家友善食光</label>
+        </fieldset>
+        <button class="button" type="submit">看結果</button>
+        <p id="quiz-result" class="result" aria-live="polite">作答後會在這裡顯示分數。</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>乞丐大學生的生存指南</footer>
+</body>
+</html>
