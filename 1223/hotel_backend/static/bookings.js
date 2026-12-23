@@ -25,7 +25,7 @@ document.querySelector('#booking-rows').addEventListener('change', async event =
   const oldValue = input.dataset.previous || input.defaultValue;
   input.disabled = true;
   try {
-    const result = await postJson('/update_booking_date', {
+    const result = await postJson('update_booking_date', {
       booking_id: Number(row.dataset.id), date_type: input.dataset.field, new_date: input.value,
     });
     input.defaultValue = input.value;
@@ -47,7 +47,7 @@ document.querySelector('#booking-rows').addEventListener('click', async event =>
   if (!confirm(`Cancel booking #${row.dataset.id}?`)) return;
   button.disabled = true;
   try {
-    const result = await postJson('/cancel_booking', {booking_id: Number(row.dataset.id)});
+    const result = await postJson('cancel_booking', {booking_id: Number(row.dataset.id)});
     row.remove();
     if (!document.querySelector('#booking-rows tr')) {
       document.querySelector('#booking-rows').innerHTML = '<tr id="empty-row"><td colspan="8">No bookings yet. Add one at the guest site.</td></tr>';
