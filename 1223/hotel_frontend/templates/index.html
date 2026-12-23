@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><a class="brand" href="/">Hotel Booking</a><span>Guest reservation</span></header>
+  <main>
+    <section class="hero"><p class="eyebrow">WELCOME</p><h1>Book your stay</h1><p>Choose a room and enter your travel dates. Your booking will appear immediately in the management site.</p></section>
+    <section class="grid">
+      <div class="card">
+        <h2>Available rooms</h2>
+        {% for room in rooms %}
+          <div class="room"><div><strong>Room {{ room.room_number }}</strong><small>{{ room.room_type }} · up to {{ room.max_guests }} guests</small></div><b>NT$ {{ '%.0f'|format(room.price_per_night) }} <small>/ night</small></b></div>
+        {% endfor %}
+      </div>
+      <div class="card">
+        <h2>Reservation details</h2>
+        {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+        <form action="{{ url_for('book') }}" method="post">
+          <label>Guest name <input name="guest_name" required value="{{ values.get('guest_name', '') if values else '' }}"></label>
+          <label>Contact information <input name="contact_info" required placeholder="Email or phone" value="{{ values.get('contact_info', '') if values else '' }}"></label>
+          <div class="row"><label>Room <select name="room_number" required>{% for room in rooms %}<option value="{{ room.room_number }}" {% if values and values.get('room_number') == room.room_number %}selected{% endif %}>{{ room.room_number }} · {{ room.room_type }}</option>{% endfor %}</select></label><label>Guests <input type="number" name="guests" min="1" value="{{ values.get('guests', '1') if values else '1' }}" required></label></div>
+          <div class="row"><label>Check-in <input type="date" name="check_in_date" min="{{ today }}" value="{{ values.get('check_in_date', '') if values else '' }}" required></label><label>Check-out <input type="date" name="check_out_date" min="{{ today }}" value="{{ values.get('check_out_date', '') if values else '' }}" required></label></div>
+          <button type="submit">Confirm booking</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
